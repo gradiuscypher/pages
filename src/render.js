@@ -37,11 +37,7 @@ function renderMarkdown(source) {
     const text = (inline.children ?? []).map((child) => child.type === 'image' ? child.content : child.type === 'text' || child.type === 'code_inline' ? child.content : child.type === 'softbreak' ? ' ' : '').join('');
     const id = `doc-section-${headings.length + 1}`;
     headings.push({ id, text: text || 'Section', level: Number(token.tag.slice(1)) });
-    return `<${token.tag} id="${capability}${id}">`;
-  };
-  markdown.renderer.rules.heading_close = (tokens, index) => {
-    const { id, text } = headings.at(-1);
-    return ` <a class="${capability}section-link" href="#${id}" aria-label="Link to section: ${escape(text)}">#</a></${tokens[index].tag}>\n`;
+    return `<${token.tag} id="${capability}${id}"><a class="${capability}section-link" href="#${id}" aria-label="Link to section: ${escape(text)}">#</a> `;
   };
   const html = sanitizeHtml(markdown.render(String(source ?? '')), {
     allowedTags: ['p', 'br', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'ul', 'ol', 'li', 'pre', 'code', 'em', 'strong', 's', 'del', 'a', 'img', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'caption', 'sup', 'sub', 'kbd', 'details', 'summary', 'div', 'span', 'figure', 'figcaption'],
